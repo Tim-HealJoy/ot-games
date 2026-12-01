@@ -221,3 +221,38 @@ window.GROUPS = [
     },
   },
 ];
+
+/* ---- v2（2026-12-01）加的兩個環節 ----
+ * opts：選選看的 2 個干擾選項（只用已教過或延伸菜，不洩漏後面的答案；外觀要跟答案明顯不同）
+ * ans ：正解在三個選項中的位置（0 左、1 中、2 右），兩集各 4／4／4 不規律交錯
+ * odd ：挑挑看「哪一樣不會放進〈進階菜〉」：items＝3 樣真的會放、bad＝不會放、pos＝bad 在 4 格中的位置
+ */
+(function(){
+  const D = (name, img) => ({ name, img });
+  const ADD = {
+    "白菜滷":   { ans: 1, opts: [D("開陽白菜","kaiyang-cabbage"), D("白菜水餃","cabbage-dumpling")] },
+    "砂鍋獅子頭": { ans: 2, opts: [D("白菜滷","cabbage-stew"), D("白菜水餃","cabbage-dumpling")] },
+    "地瓜稀飯": { ans: 0, opts: [D("烤地瓜","baked-sweet-potato"), D("拔絲地瓜","candied-sweet-potato")] },
+    "地瓜球":   { ans: 2, opts: [D("地瓜稀飯","sweet-potato-congee"), D("烤地瓜","baked-sweet-potato")] },
+    "菜脯蛋":   { ans: 0, opts: [D("滷蛋","braised-egg"), D("番茄炒蛋","tomato-egg")] },
+    "茶葉蛋":   { ans: 1, opts: [D("菜脯蛋","radish-omelet"), D("番茄炒蛋","tomato-egg")] },
+    "滷肉飯":   { ans: 0, opts: [D("排骨湯","pork-rib-soup"), D("地瓜稀飯","sweet-potato-congee")] },
+    "梅干扣肉": { ans: 1, opts: [D("滷肉飯","braised-pork-rice"), D("排骨湯","pork-rib-soup")] },
+    "蚵仔煎":   { ans: 2, opts: [D("蚵嗲","o-de"), D("蚵仔湯","oyster-soup")] },
+    "蚵仔麵線": { ans: 1, opts: [D("蚵仔煎","oyster-omelet"), D("蚵嗲","o-de")] },
+    "油飯":     { ans: 2, opts: [D("湯圓","tangyuan"), D("地瓜稀飯","sweet-potato-congee")] },
+    "肉粽":     { ans: 0, opts: [D("油飯","youfan"), D("湯圓","tangyuan")] },
+  };
+  const ODD = {
+    cabbage:        { pos: 2, bad: D("鳳梨","pineapple"), items: [D("大肉丸","meatball-raw"), D("粉絲","glass-noodle"), D("凍豆腐","frozen-tofu")] },
+    "sweet-potato": { pos: 0, bad: D("蒜頭","garlic"),    items: [D("地瓜","sweet-potato"), D("地瓜粉","sweet-potato-starch"), D("糖","sugar")] },
+    egg:            { pos: 3, bad: D("牛奶","milk"),      items: [D("茶葉","tea-leaves"), D("八角","star-anise"), D("醬油","soy-sauce")] },
+    pork:           { pos: 1, bad: D("香蕉","banana"),    items: [D("梅干菜","meigan-cai"), D("五花肉","pork-belly"), D("蒜頭","garlic")] },
+    oyster:         { pos: 3, bad: D("番茄醬","ketchup"), items: [D("紅麵線","red-vermicelli"), D("大腸","pork-intestine"), D("香菜","cilantro")] },
+    rice:           { pos: 0, bad: D("西瓜","watermelon"), items: [D("粽葉","bamboo-leaves"), D("花生","peanut"), D("鹹蛋黃","salted-egg-yolk")] },
+  };
+  window.GROUPS.forEach(g => {
+    g.dishes.forEach(d => Object.assign(d, ADD[d.name]));
+    g.odd = ODD[g.id];
+  });
+})();

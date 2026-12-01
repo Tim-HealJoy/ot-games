@@ -7,21 +7,25 @@
 <style>
 :root{--ink:#1c1c1a;--soft:#5a564d;--indigo:#3F6293;--amber:#E8A23A;--cream:#F4EFE3}
 *{box-sizing:border-box}
-body{margin:0;font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--ink);background:#eee;font-size:13px;line-height:1.5}
+body{margin:0;font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--ink);background:#eee;font-size:12px;line-height:1.42}
 .page{width:210mm;height:297mm;overflow:hidden;margin:10mm auto;background:#fff;padding:14mm 14mm 12mm;position:relative}
 h1{font-size:22px;margin:0 0 4px;color:var(--indigo)}
 .sub{color:var(--soft);margin-bottom:10px}
-.intro{background:var(--cream);border-radius:8px;padding:8px 12px;margin-bottom:10px}
+.intro{background:var(--cream);border-radius:8px;padding:6px 12px;margin-bottom:8px}
 .intro b{color:var(--indigo)}
-.group{border:2px solid var(--indigo);border-radius:10px;margin-bottom:10px;overflow:hidden;break-inside:avoid}
+.group{border:2px solid var(--indigo);border-radius:10px;margin-bottom:8px;overflow:hidden;break-inside:avoid}
 .group .head{background:var(--indigo);color:#fff;padding:5px 12px;font-weight:900;font-size:15px;display:flex;justify-content:space-between}
 .group .head span{font-weight:600;font-size:12px;opacity:.9}
 table{width:100%;border-collapse:collapse}
-td,th{border-top:1px solid #ddd;padding:5px 8px;vertical-align:top;text-align:left}
+td,th{border-top:1px solid #ddd;padding:4px 8px;vertical-align:top;text-align:left}
 th{background:#f6f6f2;font-size:12px;color:var(--soft);font-weight:700;width:14%}
 td.dish{font-weight:900;font-size:15px;color:var(--indigo);width:18%;white-space:nowrap}
 td.dish small{display:block;font-weight:600;color:var(--soft);font-size:11px}
 .ings b{color:#C4622F}
+.pick{color:#3F6293}
+.odd{background:#f1f5ec;padding:5px 12px;border-top:1px solid #ddd}
+.odd b{color:#5E7A32}
+.toolbar a{font-size:14px;padding:8px 16px;border-radius:999px;background:#fff;color:#3F6293;font-weight:800;text-decoration:none;border:2px solid #3F6293;margin-right:6px}
 .talk{background:#fff8e8;padding:6px 12px;border-top:2px solid var(--amber);font-weight:700}
 .talk small{font-weight:600;color:var(--soft)}
 .foot{position:absolute;bottom:8mm;left:14mm;right:14mm;display:flex;justify-content:space-between;color:var(--soft);font-size:11px}
@@ -31,16 +35,22 @@ td.dish small{display:block;font-weight:600;color:var(--soft);font-size:11px}
 </style>
 </head>
 <body>
-<div class="toolbar"><button onclick="print()">🖨 列印</button></div>
+<div class="toolbar"><a href="?set=1">上集</a><a href="?set=2">下集</a><button onclick="print()">🖨 列印</button></div>
 <div id="pages"></div>
-<script src="questions.js?v=4"></script>
+<script src="questions.js?v=5"></script>
+<script src="questions2.js?v=1"></script>
 <script>
-const G = window.GROUPS;
-const header = `<h1>阿公阿嬤的料理教室 · 帶領者提示卡</h1>
-  <div class="sub">6 種食材 × 2 道台灣家常料理｜四拍節奏：猜 → 揭曉 → 故事 → 聊聊看｜每組約 6～8 分鐘</div>
+// 上集＝questions2.js（較簡單）、下集＝questions.js（原題庫），與投影版 1/、2/ 一致
+const SET = new URLSearchParams(location.search).get('set') === '2' ? 2 : 1;
+const G = SET === 1 ? window.GROUPS2 : window.GROUPS;
+const SETNAME = SET === 2 ? '下集' : '上集';
+const POS = ['左','中','右'];
+const choices = d => { const c = d.opts.map(x=>x.name); c.splice(d.ans, 0, '<u>'+d.name+'</u>'); return c.join('／'); };
+const oddList = o => { const c = o.items.map(x=>x.name); c.splice(o.pos, 0, '<u>'+o.bad.name+'</u>'); return c.join('／'); };
+const header = `<h1>阿公阿嬤的料理教室 · 帶領者提示卡（${SETNAME}）</h1>
+  <div class="sub">6 種食材 × 2 道台灣家常料理｜五步驟：猜 → 選選看 → 揭曉＋故事 → 挑挑看 → 聊聊看｜每組約 8～10 分鐘</div>
   <div class="intro">
-    <b>帶法：</b>主食材登場先請長輩命名 → 配料一張一張出現，每出一張問「加了這個會是什麼菜？」→ 猜不出來先給<b>口感提示</b>、再給<b>場合提示</b>（投影上按 💡 或 H 鍵）→ 揭曉後念一句故事 → 用<b>二選一問句</b>帶分享。
-    答錯不糾正，任何答案都接住：「對，那也是白菜可以做的菜！」
+    <b>帶法：</b>先請長輩說出主食材 → 配料一張張出現，問「加了這個會是什麼菜？」→ 猜不出來按 💡（H 鍵）給口感、再給場合 → <b>選選看</b>三選一，點圖就揭曉（認得出來就好）→ 念一句故事 → 第二道後玩<b>挑挑看</b>（哪一樣不會放）→ 用二選一問句帶分享。答錯不糾正，任何答案都接住。
   </div>`;
 const groupHtml = (g,gi)=>`
 <div class="group">
@@ -50,14 +60,26 @@ const groupHtml = (g,gi)=>`
       <td class="dish">${d.name}<small>${d.level}</small></td>
       <td class="ings"><b>配料順序：</b>${d.ings.map(x=>x.name).join(' → ')}<br>
         <b>提示 ①</b> ${d.hint2}　<b>提示 ②</b> ${d.hint3}<br>
+        <b>選選看：</b><span class="pick">${choices(d)}</span>（答案在${POS[d.ans]}）<br>
         <b>故事：</b>${d.story}</td>
     </tr>`).join('')}
   </table>
+  <div class="odd"><b>挑挑看：</b>哪一樣不會放進「${g.dishes[g.dishes.length-1].name}」？ ${oddList(g.odd)}（第 ${g.odd.pos+1} 張）</div>
   <div class="talk">聊聊看：${g.talk.q}　<small>延伸：${g.talk.ext.map(x=>x.name).join('、')}</small></div>
 </div>`;
 const foot = (n,t)=>`<div class="foot"><span>教案設計：施昱廷 職能治療師</span><span>投影版：games.otshih.com/kitchen/　${n}／${t}</span></div>`;
-const pages = [G.slice(0,3), G.slice(3)];
-document.getElementById('pages').innerHTML = pages.map((gs,pi)=>`<div class="page">${pi===0?header:'<h1 style="font-size:16px;color:#5a564d">阿公阿嬤的料理教室 · 帶領者提示卡（續）</h1>'}${gs.map((g)=>groupHtml(g, G.indexOf(g))).join('')}${foot(pi+1,pages.length)}</div>`).join('');
+// 依實際高度分頁：放得下就放，放不下換下一頁（頁尾上方留白）
+const box = document.getElementById('pages');
+const pageHtml = (gs, pi, total) => `<div class="page">${pi===0?header:'<h1 style="font-size:16px;color:#5a564d">阿公阿嬤的料理教室 · 帶領者提示卡（${SETNAME}・續）</h1>'}${gs.map(g=>groupHtml(g, G.indexOf(g))).join('')}${foot(pi+1,total)}</div>`;
+const pages = [[]];
+G.forEach(g => {
+  const curPage = pages[pages.length-1];
+  box.innerHTML = pageHtml(curPage.concat([g]), pages.length-1, 1);
+  const pg = box.querySelector('.page'), last = [...pg.querySelectorAll('.group')].pop();
+  const fits = last.getBoundingClientRect().bottom - pg.getBoundingClientRect().top <= pg.querySelector('.foot').getBoundingClientRect().top - pg.getBoundingClientRect().top - 6;
+  if (fits || !curPage.length) curPage.push(g); else pages.push([g]);
+});
+box.innerHTML = pages.map((gs,pi)=>pageHtml(gs, pi, pages.length)).join('');
 </script>
 </body>
 </html>
