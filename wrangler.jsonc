@@ -1,0 +1,13 @@
+{
+  // 復能小遊戲站 games.otshih.com — Cloudflare Workers 純靜態網站（不跑程式，請求不計入每日 10 萬次額度）
+  // 上線前 build 會把要公開的檔案整理到 dist/（拆掉超過 25 MB 網頁裡的內嵌圖片），正本不動。
+  "name": "ot-games",
+  "compatibility_date": "2026-12-05",
+  "routes": [{ "pattern": "games.otshih.com", "custom_domain": true }],
+  "build": { "command": "node tools/build-dist.mjs" },
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  }
+}

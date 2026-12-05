@@ -1,6 +1,8 @@
-# 遊戲站 games.otshih.com（GitHub Pages，公開 repo）
+# 遊戲站 games.otshih.com（Cloudflare Workers 靜態網站，2026-12-06 從 GitHub Pages 搬來）
 
-這個 repo 是「上線用副本」：push main 約 1～2 分鐘自動上線。各遊戲的正本在老闆 Mac 的 iCloud 專案資料夾（雲端讀不到），所以從手機改的東西要登記，讓老闆回電腦時抄回正本。
+這個 repo 是「上線用副本」：push main 後 Cloudflare 自動 build＋上線（約 1～3 分鐘）。
+
+上線機制：Cloudflare Workers Builds 讀 `wrangler.jsonc`，先跑 `node tools/build-dist.mjs` 把要公開的檔案整理到 `dist/`（點開頭、底線開頭、README、CNAME、tools、test 不公開；單檔超過 24 MB 的網頁會把內嵌圖片拆到同資料夾 `inline-img/`），再上傳 `dist/`。Cloudflare 免費版單檔上限 25 MB、全站 2 萬個檔案。不要手動跑 `wrangler deploy`，也不要改 wrangler.jsonc 的網域設定。各遊戲的正本在老闆 Mac 的 iCloud 專案資料夾（雲端讀不到），所以從手機改的東西要登記，讓老闆回電腦時抄回正本。
 
 ## 老闆用手機（雲端 Claude Code）改遊戲的流程
 
@@ -13,7 +15,7 @@
 ## 注意
 
 - 不可強制推送（老闆的安全規則禁止 `git push -f`）。
-- 這是公開 repo：不要把老闆的個人資料、密碼、金鑰寫進任何檔案或 commit 訊息。
+- 不要把老闆的個人資料、密碼、金鑰寫進任何檔案或 commit 訊息（即使 repo 改成私人也一樣）。
 - 要換圖片、音樂：請老闆回電腦再做（素材正本在 iCloud）。
 
 ## 跟老闆溝通
