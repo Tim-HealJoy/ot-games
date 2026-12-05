@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>教案總管｜自己用</title>
+<link rel="icon" href="/favicon.png">
+<style>
+:root{
+  --bg:#F4EFE3; --card:#FBF8F1; --ink:#22201C; --muted:#6B6459; --line:#E2D9C7; --accent:#8A6A3B;
+  --c1:#C4622F; --c2:#B0842A; --c3:#3F6293; --c4:#5E7A32; --c5:#8C4A6B; --c6:#5B6770; --c7:#A33;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang TC","Noto Sans TC","Helvetica Neue",Arial,sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+header{position:sticky;top:0;z-index:20;background:rgba(244,239,227,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.hwrap{max-width:1280px;margin:0 auto;padding:14px 20px 10px}
+.hrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+h1{font-size:1.35rem;margin:0;letter-spacing:.04em}
+.sub{color:var(--muted);font-size:.85rem}
+.search{flex:1;min-width:220px;display:flex;align-items:center;background:#fff;border:1px solid var(--line);border-radius:999px;padding:0 14px}
+.search input{flex:1;border:0;outline:0;background:transparent;padding:10px 6px;font-size:1rem}
+.search kbd{font-size:.75rem;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 5px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.chips span{font-size:.82rem;color:var(--muted);margin-right:2px;white-space:nowrap;flex:none}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 12px;font-size:.85rem;cursor:pointer}
+.chip:hover{border-color:var(--accent)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.layout{max-width:1280px;margin:0 auto;padding:16px 20px 60px;display:grid;grid-template-columns:230px 1fr;gap:22px}
+aside{position:sticky;top:120px;align-self:start;max-height:calc(100vh - 140px);overflow:auto;padding-right:4px}
+aside h3{font-size:.8rem;letter-spacing:.08em;color:var(--muted);margin:18px 0 6px;font-weight:600}
+aside h3:first-child{margin-top:0}
+.opt{display:flex;align-items:center;gap:8px;padding:3px 6px;border-radius:6px;cursor:pointer;font-size:.92rem}
+.opt:hover{background:#EDE6D6}
+.opt input{accent-color:var(--ink);width:16px;height:16px;margin:0}
+.opt .n{margin-left:auto;color:var(--muted);font-size:.8rem;font-variant-numeric:tabular-nums}
+.opt .dot{width:9px;height:9px;border-radius:50%;flex:none}
+.clear{margin-top:14px;background:none;border:1px dashed var(--line);border-radius:8px;padding:6px 10px;width:100%;cursor:pointer;color:var(--muted)}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.bar .count{font-weight:700}
+.bar .sp{flex:1}
+.bar select,.bar .btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 10px;cursor:pointer;font-size:.88rem}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:#fff;padding:5px 12px;cursor:pointer;font-size:.88rem}
+.seg button.on{background:var(--ink);color:#fff}
+.mobile-filter{display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .15s}
+.card:hover{box-shadow:0 6px 20px rgba(60,45,20,.10)}
+.thumb{aspect-ratio:1200/630;background:#E9E1CF center/cover no-repeat;position:relative;display:flex;align-items:center;justify-content:center;color:#fff;font-size:2.4rem;font-weight:800}
+.thumb .st{position:absolute;top:8px;left:8px;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px;background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.st.s-正式{background:#2F6B3A;color:#fff}.st.s-測試版{background:#E8A33A;color:#22201C}.st.s-舊版,.st.s-已搬家{background:#8B857A;color:#fff}.st.s-入口頁{background:#3F6293;color:#fff}.st.s-待整理{background:var(--c7);color:#fff}
+.fav{position:absolute;top:6px;right:6px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.92);cursor:pointer;font-size:1.05rem;line-height:1}
+.body{padding:12px 14px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.title{font-weight:700;font-size:1.02rem;line-height:1.4}
+.subt{font-size:.8rem;color:var(--muted);margin-top:-4px}
+.desc{font-size:.86rem;color:#4A453D;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tags{display:flex;flex-wrap:wrap;gap:4px}
+.tag{font-size:.72rem;padding:1px 8px;border-radius:999px;border:1px solid var(--line);background:#fff;color:#4A453D}
+.tag.cat{color:#fff;border:0}
+.note{font-size:.8rem;background:#FFF6DA;border-left:3px solid #E8A33A;padding:4px 8px;border-radius:4px}
+.mynote{font-size:.8rem;background:#EAF1FA;border-left:3px solid var(--c3);padding:4px 8px;border-radius:4px;white-space:pre-wrap}
+.foot{display:flex;align-items:center;gap:6px;margin-top:auto;padding-top:6px;font-size:.78rem;color:var(--muted)}
+.foot .sp{flex:1}
+.foot>span:first-child{white-space:nowrap}
+.act{border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 9px;cursor:pointer;font-size:.8rem;text-decoration:none;white-space:nowrap}
+.act.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.list .card{flex-direction:row}
+.list{grid-template-columns:1fr;gap:8px}
+.list .thumb{width:150px;aspect-ratio:auto;flex:none;font-size:1.6rem}
+.list .desc{-webkit-line-clamp:2}
+.empty{text-align:center;color:var(--muted);padding:60px 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 16px;border-radius:999px;font-size:.9rem;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}
+.toast.show{opacity:1}
+dialog{border:0;border-radius:14px;padding:20px;max-width:440px;width:92vw;background:var(--card)}
+dialog::backdrop{background:rgba(0,0,0,.35)}
+dialog textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:8px;padding:8px;background:#fff}
+dialog .row{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+@media (max-width:820px){
+  .layout{grid-template-columns:1fr;padding:12px 12px 60px}
+  aside{display:none;position:static;max-height:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+  aside.open{display:block}
+  .mobile-filter{display:inline-block}
+  .hwrap{padding:10px 12px 8px}
+  .grid{grid-template-columns:1fr}
+  .list .thumb{width:96px}
+  .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}
+  .chip{white-space:nowrap}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap">
+    <div class="hrow">
+      <div>
+        <h1>教案總管</h1>
+        <div class="sub" id="sub"></div>
+      </div>
+      <label class="search"><span aria-hidden="true">🔍</span><input id="q" type="search" placeholder="搜尋名稱、介紹、主題、備註…" autocomplete="off"><kbd>/</kbd></label>
+    </div>
+    <div class="chips" id="chips"><span>快速找：</span></div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside id="side"></aside>
+  <main>
+    <div class="bar">
+      <button class="btn mobile-filter" id="toggleSide">篩選 ▾</button>
+      <span><span class="count" id="count">0</span> 項</span>
+      <span class="sp"></span>
+      <select id="sort" aria-label="排序">
+        <option value="updated">最近更新</option>
+        <option value="created">最近上架</option>
+        <option value="title">名稱</option>
+      </select>
+      <div class="seg" role="group" aria-label="檢視">
+        <button data-view="grid" class="on">卡片</button><button data-view="list">列表</button>
+      </div>
+      <button class="btn" id="csv">匯出 CSV</button>
+    </div>
+    <div id="grid" class="grid"></div>
+  </main>
+</div>
+
+<dialog id="dlg">
+  <div style="font-weight:700;margin-bottom:6px" id="dlgTitle"></div>
+  <div class="sub" style="margin-bottom:8px">備註只存在這台裝置的瀏覽器裡，例如：上次哪個團體用過、長輩反應、要改的地方。</div>
+  <textarea id="dlgText"></textarea>
+  <div class="row"><button class="act" id="dlgCancel">取消</button><button class="act primary" id="dlgSave">儲存</button></div>
+</dialog>
+<div class="toast" id="toast"></div>
+
+<script>
+const KB = {"built": "2026-12-05", "items": [{"id": "ot-games:animal-sound/index.html", "title": "猜猜我是誰", "sub": "動物叫聲猜猜看", "desc": "用耳朵認識 12 種動物朋友：先聽叫聲猜猜我是誰，再比一比相似的聲音。投影帶團體、手機都能玩。教案設計：施昱廷 職能治療師。", "url": "https://games.otshih.com/animal-sound/", "img": "https://games.otshih.com/animal-sound/share.png", "cat": "投影互動教案", "aud": ["長輩團體", "失智／MCI"], "goal": ["感官辨識", "注意力"], "status": "正式", "note": "", "repo": "ot-games", "updated": "2026-12-02", "created": "2026-12-02"}, {"id": "ot-games:bento-beta/index.html", "title": "騎鐵馬，回家吃飯", "sub": "", "desc": "傾斜手機騎鐵馬回家吃飯。", "url": "https://games.otshih.com/bento-beta/", "img": "", "cat": "手機體感／AR 遊戲", "aud": ["長輩個別"], "goal": ["軀幹／平衡"], "status": "舊版", "note": "已併入騎遍台灣", "repo": "ot-games", "updated": "2026-08-14", "created": "2026-08-14"}, {"id": "ot-games:bento-beta/pro/index.html", "title": "騎鐵馬，回家吃飯 · 治療師版", "sub": "", "desc": "", "url": "https://games.otshih.com/bento-beta/pro/", "img": "", "cat": "手機體感／AR 遊戲", "aud": ["治療師／專業"], "goal": ["軀幹／平衡"], "status": "舊版", "note": "已併入騎遍台灣", "repo": "ot-games", "updated": "2026-08-14", "created": "2026-08-14"}, {"id": "ot-games:bird-v04-beta/index.html", "title": "植物園拍鳥 v0.4", "sub": "", "desc": "受林老師委託，到植物園拍攝影展的鳥照片。坐著慢慢轉身、抬頭，找到正在做事的鳥按下快門。手機拿在胸前轉身玩，也可以用電腦畫面配手機。免費開放。", "url": "https://games.otshih.com/bird-v04-beta/", "img": "https://games.otshih.com/bird-v04-beta/share.png", "cat": "手機體感／AR 遊戲", "aud": ["長輩個別"], "goal": ["軀幹／平衡", "注意力"], "status": "舊版", "note": "新版在 v0.5", "repo": "ot-games", "updated": "2026-11-12", "created": "2026-11-12"}, {"id": "ot-games:bird-v05-beta/index.html", "title": "植物園拍鳥 v0.5", "sub": "", "desc": "受林老師委託，到植物園拍攝影展的鳥照片。坐著慢慢轉身、抬頭，找到正在做事的鳥按下快門。手機拿在胸前轉身玩，也可以用電腦畫面配手機。免費開放。", "url": "https://games.otshih.com/bird-v05-beta/", "img": "https://games.otshih.com/bird-v05-beta/share.png", "cat": "手機體感／AR 遊戲", "aud": ["長輩個別"], "goal": ["軀幹／平衡", "注意力"], "status": "測試版", "note": "", "repo": "ot-games", "updated": "2026-11-12", "created": "2026-11-12"}, {"id": "ot-games:call-beta/index.html", "title": "按照片打電話（舊測試版）", "sub": "", "desc": "按照片打電話舊版。", "url": "https://games.otshih.com/call-beta/", "img": "", "cat": "工具／自學課", "aud": ["失智／MCI"], "goal": ["生活應用"], "status": "舊版", "note": "正式版在 /call/", "repo": "ot-games", "updated": "2026-10-08", "created": "2026-10-07"}, {"id": "ot-games:call/index.html", "title": "按照片打電話", "sub": "", "desc": "按照片打電話：給失智長輩與不熟手機的長輩，點家人的大頭照就能撥電話，不用記號碼。照顧者 3 分鐘設定，免費、不用下載 App，照片和電話只存在手機裡。設計：施昱廷 職能治療師。", "url": "https://games.otshih.com/call/", "img": "https://games.otshih.com/call/share.png", "cat": "工具／自學課", "aud": ["失智／MCI", "家屬／照顧者"], "goal": ["生活應用"], "status": "正式", "note": "", "repo": "ot-games", "updated": "2026-10-15", "created": "2026-10-08"}, {"id": "ot-games:cat-3d-beta/index.html", "title": "老家午後找貓咪（舊版）", "sub": "", "desc": "回到老家的午後客廳，慢慢轉身找躲起來的貓咪，把手對準牠就能抱起來。手機拿在胸前轉身玩，不用下載、免費開放。", "url": "https://games.otshih.com/cat-3d-beta/", "img": "", "cat": "手機體感／AR 遊戲", "aud": ["長輩個別"], "goal": ["軀幹／平衡", "注意力"], "status": "舊版", "note": "新版在 v7", "repo": "ot-games", "updated": "2026-11-08", "created": "2026-11-08"}, {"id": "ot-games:cat-3d-v7-beta/index.html", "title": "老家午後找貓咪 v7", "sub": "", "desc": "貓咪打翻了百寶盒，回到老家的午後客廳，慢慢轉身找貓咪、找回小時候的玩具。手機拿在胸前轉身玩，也可以用電腦畫面配手機。免費開放。", "url": "https://games.otshih.com/cat-3d-v7-beta/", "img": "", "cat": "手機體感／AR 遊戲", "aud": ["長輩個別"], "goal": ["軀幹／平衡", "注意力", "懷舊"], "status": "測試版", "note": "", "repo": "ot-games", "updated": "2026-11-10", "created": "2026-11-10"}, {"id": "ot-games:cat-beta/index.html", "title": "AR 找貓咪", "sub": "", "desc": "第一版 AR 找貓咪。", "url": "https://games.otshih.com/cat-beta/", "img": "", "cat": "手機體感／AR 遊戲", "aud": ["長輩個別"], "goal": ["軀幹／平衡", "注意力"], "status": "舊版", "note": "已被老家午後找貓咪取代", "repo": "ot-games", "updated": "2026-09-15", "created": "2026-09-14"}, {"id": "ot-games:cat-pixel-beta/index.html", "title": "AR 收衣服（像素版）", "sub": "", "desc": "AR 收衣服像素美術版。", "url": "https://games.otshih.com/cat-pixel-beta/", "img": "", "cat": "手機體感／AR 遊戲", "aud": ["長輩個別"], "goal": ["軀幹／平衡", "生活應用"], "status": "測試版", "note": "跟 laundry-beta 兩版並存，待確認留哪一版", "repo": "ot-games", "updated": "2026-10-27", "created": "2026-10-27"}, {"id": "ot-games:compare-beta/index.html", "title": "哪一個比較快？（舊網址）", "sub": "生活比較大挑戰", "desc": "哪一個比較快？兔子和烏龜、野狼 125 和腳踏車、自強號和區間車——18 題台灣長輩熟悉的生活畫面，左右二選一，揭曉後聊一句懷舊話題。投影帶團體、手機都能玩。教案設計：施昱廷 職能治療師。", "url": "https://games.otshih.com/compare-beta/", "img": "https://games.otshih.com/speed/share.png", "cat": "投影互動教案", "aud": ["長輩團體"], "goal": ["執行功能"], "status": "舊版", "note": "正式版在 /speed/", "repo": "ot-games", "updated": "2026-10-21", "created": "2026-10-21"}, {"id": "ot-games:find/index.html", "title": "古早味找找看", "sub": "失智長輩紙本視覺搜索教案（免費 PDF）", "desc": "古早味找找看：三個主題（阿嬤的廚房、囝仔時的童玩、柑仔店）、各三級難度的紙本找找看教案，附帶領者提示與答案。訓練視覺搜索、注意力、手眼協調與手功能，找完接著聊懷舊。教案設計：施昱廷 職能治療師。", "url": "https://games.otshih.com/find/", "img": "https://games.otshih.com/find/share.png", "cat": "紙本／簡報下載", "aud": ["長輩團體", "失智／MCI"], "goal": ["注意力", "懷舊"], "status": "正式", "note": "", "repo": "ot-games", "updated": "2026-10-27", "created": "2026-09-16"}, {"id": "ot-games:fishing-beta/index.html", "title": "漁港釣魚", "sub": "", "desc": "坐著就能玩的釣魚復能遊戲：魚咬住了手往上拉，垃圾勾到了手不要動。可以跟網友比排行榜，不用下載、免費開放。", "url": "https://games.otshih.com/fishing-beta/", "img": "https://games.otshih.com/fishing-beta/share.png", "cat": "鏡頭體感遊戲", "aud": ["長輩團體", "長輩個別"], "goal": ["上肢動作", "注意力"], "status": "測試版", "note": "", "repo": "ot-games", "updated": "2026-11-11", "created": "2026-11-06"}, {"id": "ot-games:fruit-beta/index.html", "title": "水果猜猜看（上集）— 影子、剖面、放大鏡", "sub": "", "desc": "水果猜猜看（上集）：看影子、看剖面、拿放大鏡，猜猜是什麼水果？三關 15 種台灣常見水果，線上課投影或手機都能玩。教案設計：施昱廷 職能治療師。", "url": "https://games.otshih.com/fruit-beta/", "img": "https://games.otshih.com/fruit-beta/share.png", "cat": "投影互動教案", "aud": ["長輩團體", "失智／MCI"], "goal": ["感官辨識", "注意力"], "status": "測試版", "note": "", "repo": "ot-games", "updated": "2026-10-14", "created": "2026-10-14"}, {"id": "ot-games:fruit2-beta/index.html", "title": "水果猜猜看（下集）— 水果變身記、當季水果攤", "sub": "", "desc": "水果猜猜看（下集）：看點心猜原料、看季節猜當季水果，兩關 10 題台灣常見水果，線上課投影或手機都能玩。教案設計：施昱廷 職能治療師。", "url": "https://games.otshih.com/fruit2-beta/", "img": "https://games.otshih.com/fruit2-beta/share.png", "cat": "投影互動教案", "aud": ["長輩團體", "失智／MCI"], "goal": ["感官辨識", "記憶"], "status": "測試版", "note": "", "repo": "ot-games", "updated": "2026-10-14", "created": "2026-10-14"}, {"id": "ot-games:gandong-beta/index.html", "title": "感．動復能 測試版", "sub": "", "desc": "五款鏡頭／觸控遊戲包成一個產品：玩就是評估，後台看紀錄。", "url": "https://games.otshih.com/gandong-beta/", "img": "", "cat": "鏡頭體感遊戲", "aud": ["長輩個別", "治療師／專業"], "goal": ["上肢動作", "軀幹／平衡", "注意力"], "status": "測試版", "note": "測試期免登入；收真人資料前要關 ADMIN_OPEN", "repo": "ot-games", "updated": "2026-11-12", "created": "2026-11-11"}, {"id": "ot-games:hq-7t3lmov2/index.html", "title": "復能小遊戲大廳（隱藏網址）", "sub": "", "desc": "職能治療師設計的復能小遊戲。有的用鏡頭練動作、有的點螢幕練動腦，不用買設備、不用穿戴，一台手機或電腦就能玩。免費分享，歡迎給我建議。", "url": "https://games.otshih.com/hq-7t3lmov2/", "img": "https://games.otshih.com/mole/share.png", "cat": "工具／自學課", "aud": ["自己用"], "goal": [], "status": "入口頁", "note": "不對外公開；粉絲只從單一遊戲連結進來", "repo": "ot-games", "updated": "2026-12-02", "created": "2026-10-27"}, {"id": "ot-games:jobs/index.html", "title": "百工百業大挑戰：您做過什麼活？", "sub": "長輩懷舊互動教案", "desc": "看圖猜職業、猜制服、聽聲音、比動作，再聊那些快看不到的工作，最後請長輩當老師傅。投影、線上分享螢幕、手機都能帶。", "url": "https://games.otshih.com/jobs/", "img": "https://games.otshih.com/jobs/share.png", "cat": "投影互動教案", "aud": ["長輩團體", "失智／MCI"], "goal": ["懷舊", "語言溝通"], "status": "正式", "note": "", "repo": "ot-games", "updated": "2026-12-04", "created": "2026-11-04"}, {"id": "ot-games:kitchen/1/index.html", "title": "阿公阿嬤的料理教室・上集", "sub": "猜猜看今天煮什麼", "desc": "阿公阿嬤的料理教室・上集：白蘿蔔、竹筍、雞肉、豆腐、米粉、紅豆，6 種食材 12 道台灣家常料理。主食材先登場，配料一樣一樣端上來，猜猜看今天煮什麼；猜不出來還有三選一。投影帶團體、手機也能玩。", "url": "https://games.otshih.com/kitchen/1/", "img": "https://games.otshih.com/kitchen/share-1.png", "cat": "投影互動教案", "aud": ["長輩團體", "失智／MCI"], "goal": ["懷舊", "生活應用", "記憶"], "status": "正式", "note": "", "repo": "ot-games", "updated": "2026-12-01", "created": "2026-12-01"}, {"id": "ot-games:kitchen/2/index.html", "title": "阿公阿嬤的料理教室・下集", "sub": "猜猜看今天煮什麼", "desc": "阿公阿嬤的料理教室・下集：大白菜、地瓜、雞蛋、五花肉、蚵仔、糯米，6 種食材 12 道台灣家常料理。主食材先登場，配料一樣一樣端上來，猜猜看今天煮什麼；猜不出來還有三選一。投影帶團體、手機也能玩。", "url": "https://games.otshih.com/kitchen/2/", "img": "https://games.otshih.com/kitchen/share-2.png", "cat": "投影互動教案", "aud": ["長輩團體", "失智／MCI"], "goal": ["懷舊", "生活應用", "記憶"], "status": "正式", "note": "", "repo": "ot-games", "updated": "2026-12-01", "created": "2026-12-01"}, {"id": "ot-games:laundry-beta/index.html", "title": "AR 收衣服", "sub": "", "desc": "AR 收衣服：轉身伸手把曬衣架上的衣服收回來。", "url": "https://games.otshih.com/laundry-beta/", "img": "", "cat": "手機體感／AR 遊戲", "aud": ["長輩個別"], "goal": ["軀幹／平衡", "生活應用"], "status": "測試版", "note": "跟 cat-pixel-beta 兩版並存，待確認留哪一版", "repo": "ot-games", "updated": "2026-09-15", "created": "2026-09-14"}, {"id": "ot-games:link/index.html", "title": "數字連連看（線不可交叉）— 長輩紙本認知教案（免費 PDF）", "sub": "", "desc": "數字連連看：1 連 1、2 連 2、3 連 3，線不可以交叉。12 題由簡單到困難，附玩法示範、解答與帶領者提示。訓練視覺空間規劃、先想後做的執行功能與手眼協調。教案設計：施昱廷 職能治療師。", "url": "https://games.otshih.com/link/", "img": "https://games.otshih.com/link/share.png", "cat": "紙本／簡報下載", "aud": ["長輩個別", "失智／MCI"], "goal": ["執行功能", "注意力"], "status": "正式", "note": "", "repo": "ot-games", "updated": "2026-10-27", "created": "2026-10-22"}, {"id": "ot-games:market-beta/index.html", "title": "菜市場數一數", "sub": "數字認知教案", "desc": "菜市場數一數：數一數、比多少、排順序，三關 54 題的失智長者數字認知教案。投影帶團體或手機都能玩。教案設計：施昱廷 職能治療師。", "url": "https://games.otshih.com/market-beta/", "img": "https://games.otshih.com/market-beta/share.png", "cat": "投影互動教案", "aud": ["長輩團體", "失智／MCI"], "goal": ["數字計算", "生活應用"], "status": "測試版", "note": "", "repo": "ot-games", "updated": "2026-09-15", "created": "2026-09-15"}, {"id": "ot-games:match-sheet/index.html", "title": "注意力訓練・填寫對應 題目產生器", "sub": "免費下載 A4 PDF", "desc": "職能治療師設計的長輩注意力練習單：看對照表，把每個圖形的號碼寫下來。5 個難度、每次題目都不一樣，一鍵下載 A4 PDF（附解答），在家就能印。", "url": "https://games.otshih.com/match-sheet/", "img": "https://games.otshih.com/match-sheet/share.png", "cat": "紙本／簡報下載", "aud": ["長輩個別", "失智／MCI"], "goal": ["注意力"], "status": "正式", "note": "", "repo": "ot-games", "updated": "2026-11-19", "created": "2026-11-19"}, {"id": "ot-games:mole/index.html", "title": "趕走山豬 · 農場大作戰（民眾版）", "sub": "", "desc": "職能治療師設計的體感小遊戲：打開鏡頭、揮手把闖進農場的山豬打回洞裡。不用買設備、不用穿戴，手機或電腦就能玩。影像只在你的裝置上運算，不上傳也不儲存。", "url": "https://games.otshih.com/mole/", "img": "https://games.otshih.com/mole/share.png", "cat": "鏡頭體感遊戲", "aud": ["長輩團體", "長輩個別"], "goal": ["上肢動作", "注意力"], "status": "正式", "note": "", "repo": "ot-games", "updated": "2026-08-14", "created": "2026-08-14"}, {"id": "ot-games:mole/pro/index.html", "title": "打地鼠（治療師版） · 鏡頭體感復健遊戲", "sub": "", "desc": "職能治療師設計的鏡頭體感復健遊戲。不用買設備、不用穿戴，手機或電腦打開鏡頭伸手就能玩，玩完附一份復能報表。影像只在你的裝置上運算，不上傳也不儲存。", "url": "https://games.otshih.com/mole/pro/", "img": "https://games.otshih.com/mole/share.png", "cat": "鏡頭體感遊戲", "aud": ["治療師／專業", "長輩個別"], "goal": ["上肢動作", "注意力"], "status": "正式", "note": "患側訓練＋臨床報表", "repo": "ot-games", "updated": "2026-08-14", "created": "2026-08-14"}, {"id": "ot-games:moon/index.html", "title": "中秋節教案大集合", "sub": "長輩認知教案投影片（免費 PPT／PDF）", "desc": "中秋節教案大集合：七個單元、37 頁投影片。數柚子、排月相、找玉兔、后羿射日、嫦娥奔月排順序、烤肉要準備什麼。每題先猜再揭曉，每個單元最後聊一段回憶。PowerPoint 直接投影，附 PDF。教案設計：施昱廷 職能治療師。", "url": "https://games.otshih.com/moon/", "img": "https://games.otshih.com/moon/share.png", "cat": "紙本／簡報下載", "aud": ["長輩團體", "失智／MCI"], "goal": ["懷舊", "注意力", "數字計算"], "status": "正式", "note": "", "repo": "ot-games", "updated": "2026-10-27", "created": "2026-09-19"}, {"id": "ot-games:nonogram/index.html", "title": "數字塗格猜圖", "sub": "免費 A4 紙本練習單", "desc": "給長輩的數織（Nonogram）紙本練習單：4 個暖身＋6 個難度，從 5×5 到 8×8，每題只有一種答案、不用猜，塗完再聊聊以前的生活。教案設計：施昱廷 職能治療師。", "url": "https://games.otshih.com/nonogram/", "img": "https://games.otshih.com/nonogram/share.png", "cat": "紙本／簡報下載", "aud": ["長輩個別"], "goal": ["執行功能", "注意力"], "status": "正式", "note": "", "repo": "ot-games", "updated": "2026-12-02", "created": "2026-12-02"}, {"id": "ot-games:pnf-beta/index.html", "title": "PNF 從理論到實務", "sub": "治療師線上自學課", "desc": "職能治療師整理的 PNF（本體感覺神經肌肉促進術）線上自學課：國際公開教學影片＋中文摘要＋自我檢核，從基本程序、動作型態、手法技術到帶長輩做的功能應用，逐步從不會到會。", "url": "https://games.otshih.com/pnf-beta/", "img": "https://games.otshih.com/pnf-beta/share.png", "cat": "工具／自學課", "aud": ["治療師／專業"], "goal": ["專業進修"], "status": "測試版", "note": "", "repo": "ot-games", "updated": "2026-10-27", "created": "2026-09-06"}, {"id": "ot-games:price-beta/index.html", "title": "猜價格大挑戰（舊測試版）", "sub": "台灣超市與傳統市場長輩樂齡比價遊戲", "desc": "台灣超市與傳統市場比價遊戲舊版。", "url": "https://games.otshih.com/price-beta/", "img": "", "cat": "投影互動教案", "aud": ["長輩團體"], "goal": ["數字計算", "生活應用"], "status": "舊版", "note": "正式版在 /price/", "repo": "ot-games", "updated": "2026-08-14", "created": "2026-08-14"}, {"id": "ot-games:price/index.html", "title": "猜價格大挑戰 · 長輩比價健腦小遊戲", "sub": "", "desc": "職能治療師設計的比價健腦小遊戲。20 道台灣市場時價題，前 10 題挑便宜、後 10 題挑貴，答完馬上公佈行情，附聰明買菜小技巧與語音朗讀。免費開放。", "url": "https://games.otshih.com/price/", "img": "https://games.otshih.com/price/share.png", "cat": "投影互動教案", "aud": ["長輩團體", "長輩個別"], "goal": ["數字計算", "生活應用"], "status": "正式", "note": "", "repo": "ot-games", "updated": "2026-08-14", "created": "2026-08-14"}, {"id": "ot-games:racer-beta/index.html", "title": "傾斜賽車 · 治療師版", "sub": "", "desc": "傾斜手機控制賽車，治療師帶長輩練軀幹側移。", "url": "https://games.otshih.com/racer-beta/", "img": "", "cat": "手機體感／AR 遊戲", "aud": ["治療師／專業"], "goal": ["軀幹／平衡"], "status": "測試版", "note": "", "repo": "ot-games", "updated": "2026-08-14", "created": "2026-08-14"}, {"id": "ot-games:rhythm-beta/index.html", "title": "節奏律動（舊測試版）", "sub": "鏡頭節奏復能遊戲", "desc": "", "url": "https://games.otshih.com/rhythm-beta/", "img": "", "cat": "鏡頭體感遊戲", "aud": ["長輩個別"], "goal": ["上肢動作"], "status": "舊版", "note": "正式版在 /rhythm/", "repo": "ot-games", "updated": "2026-10-19", "created": "2026-08-14"}, {"id": "ot-games:rhythm/index.html", "title": "節奏律動", "sub": "樂齡復能跳舞機", "desc": "節奏律動：樂齡復能跳舞機。坐著就能玩，打開鏡頭跟著音樂，音符撞到圈圈就拍手或舉手。可以一個人玩，也可以兩個人合作一起過關，不用下載、免費開放。", "url": "https://games.otshih.com/rhythm/", "img": "https://games.otshih.com/rhythm/share.png", "cat": "鏡頭體感遊戲", "aud": ["長輩團體", "長輩個別"], "goal": ["上肢動作", "注意力"], "status": "正式", "note": "", "repo": "ot-games", "updated": "2026-11-05", "created": "2026-10-19"}, {"id": "ot-games:ride-assess-beta/index.html", "title": "騎遍台灣（評估版）", "sub": "", "desc": "騎上鐵馬回家吃飯，騎上機車趕去打卡。用電腦螢幕或手機螢幕玩，傾斜手機就能轉向。", "url": "https://games.otshih.com/ride-assess-beta/", "img": "https://games.otshih.com/ride-assess-beta/art/route_market.jpg", "cat": "手機體感／AR 遊戲", "aud": ["長輩個別", "治療師／專業"], "goal": ["軀幹／平衡"], "status": "測試版", "note": "遊戲評估層試車版", "repo": "ot-games", "updated": "2026-11-10", "created": "2026-11-10"}, {"id": "ot-games:ride-beta/index.html", "title": "騎遍台灣", "sub": "", "desc": "騎上鐵馬回家吃飯，騎上機車趕去打卡。用電腦螢幕或手機螢幕玩，傾斜手機就能轉向。", "url": "https://games.otshih.com/ride-beta/", "img": "https://games.otshih.com/ride-beta/art/route_market.jpg", "cat": "手機體感／AR 遊戲", "aud": ["長輩個別"], "goal": ["軀幹／平衡", "注意力"], "status": "測試版", "note": "", "repo": "ot-games", "updated": "2026-11-16", "created": "2026-11-06"}, {"id": "ot-games:sequence/index.html", "title": "生活排序王 · 長輩認知訓練小遊戲", "sub": "", "desc": "職能治療師設計的排序思考小遊戲。用生活題目練執行功能與排序判斷，居家、團體、社區都能帶，長輩與孩子都適合。免費開放。", "url": "https://games.otshih.com/sequence/", "img": "https://games.otshih.com/sequence/share.png", "cat": "投影互動教案", "aud": ["長輩團體", "長輩個別"], "goal": ["執行功能", "生活應用"], "status": "正式", "note": "", "repo": "ot-games", "updated": "2026-08-14", "created": "2026-08-14"}, {"id": "ot-games:speed/index.html", "title": "哪一個比較快？", "sub": "生活比較大挑戰", "desc": "哪一個比較快？兔子和烏龜、野狼 125 和腳踏車、自強號和區間車——18 題台灣長輩熟悉的生活畫面，左右二選一，揭曉後聊一句懷舊話題。投影帶團體、手機都能玩。教案設計：施昱廷 職能治療師。", "url": "https://games.otshih.com/speed/", "img": "https://games.otshih.com/speed/share.png", "cat": "投影互動教案", "aud": ["長輩團體"], "goal": ["執行功能", "懷舊"], "status": "正式", "note": "", "repo": "ot-games", "updated": "2026-10-21", "created": "2026-10-21"}, {"id": "ot-games:story-cards/index.html", "title": "生命故事卡牌", "sub": "線上試抽", "desc": "生命故事卡牌線上試抽：抽一張題目卡，引導長輩說自己的故事。", "url": "https://games.otshih.com/story-cards/", "img": "https://games.otshih.com/story-cards/og.jpg", "cat": "投影互動教案", "aud": ["長輩團體", "長輩個別"], "goal": ["懷舊", "語言溝通"], "status": "正式", "note": "", "repo": "ot-games", "updated": "2026-08-14", "created": "2026-08-14"}, {"id": "ot-games:sudoku-beta/index.html", "title": "數獨大挑戰", "sub": "已搬家", "desc": "", "url": "https://games.otshih.com/sudoku-beta/", "img": "", "cat": "投影互動教案", "aud": ["長輩個別"], "goal": ["執行功能"], "status": "已搬家", "note": "已搬到 /sudoku/", "repo": "ot-games", "updated": "2026-10-12", "created": "2026-10-12"}, {"id": "ot-games:sudoku/index.html", "title": "數獨大挑戰", "sub": "從 2×2 一路玩到 9×9", "desc": "給長輩的漸進式數獨：8 個關卡從 2×2 暖身一路到 9×9 入門，每題都只有一種答案、不用猜。投影帶團體或手機都能玩，另附紙本 PDF。教案設計：施昱廷 職能治療師。", "url": "https://games.otshih.com/sudoku/", "img": "https://games.otshih.com/sudoku/share.png", "cat": "投影互動教案", "aud": ["長輩個別"], "goal": ["執行功能", "數字計算"], "status": "正式", "note": "", "repo": "ot-games", "updated": "2026-10-12", "created": "2026-10-12"}, {"id": "ot-games:taiwan-beta/index.html", "title": "台灣地名名產大挑戰", "sub": "長輩懷舊猜謎", "desc": "專為長輩設計的台灣美食與景點二選一猜謎，大字體、28 題集章。答錯不判錯，答完聊回憶。教案設計：施昱廷 職能治療師。免費開放。", "url": "https://games.otshih.com/taiwan-beta/", "img": "https://games.otshih.com/taiwan-beta/share.png", "cat": "投影互動教案", "aud": ["長輩團體", "失智／MCI"], "goal": ["懷舊", "記憶"], "status": "測試版", "note": "", "repo": "ot-games", "updated": "2026-08-14", "created": "2026-08-14"}, {"id": "ot-games:unwatermark/index.html", "title": "AI 浮水印清除器", "sub": "圖片、PDF、簡報一次清乾淨", "desc": "免上傳的 AI 浮水印清除工具。自動偵測並移除 Nano Banana／Gemini 的右下角星星與 Gemini Notebook 文字標記，也支援手動框選。支援 PNG／JPG／WebP／PDF／PPTX，全程在你的瀏覽器裡處理，檔案不離開裝置。工具設計：施昱廷 職能治療師。", "url": "https://games.otshih.com/unwatermark/", "img": "https://games.otshih.com/unwatermark/share.png", "cat": "工具／自學課", "aud": ["自己用"], "goal": [], "status": "正式", "note": "", "repo": "ot-games", "updated": "2026-09-02", "created": "2026-09-02"}, {"id": "ot-games:veg-beta/index.html", "title": "蔬菜猜猜看", "sub": "影子、剖面、放大鏡", "desc": "蔬菜猜猜看：看影子、看剖面、拿放大鏡，猜猜是什麼菜？三關 15 種台灣常見蔬菜，線上課投影或手機都能玩。教案設計：施昱廷 職能治療師。", "url": "https://games.otshih.com/veg-beta/", "img": "https://games.otshih.com/veg-beta/share.png", "cat": "投影互動教案", "aud": ["長輩團體", "失智／MCI"], "goal": ["感官辨識", "注意力"], "status": "測試版", "note": "", "repo": "ot-games", "updated": "2026-10-06", "created": "2026-10-06"}, {"id": "ot-games:wedding/index.html", "title": "台灣婚俗巡禮：吃喜酒，話當年", "sub": "長輩懷舊互動教案", "desc": "從收到一張喜帖開始，走過作媒、合八字、聘金喜餅、嫁妝、新娘出門、過門、辦桌、冠夫姓。翻格子、比 1 比 2，再聊聊長輩自己的故事。投影、線上分享螢幕、手機都能帶。", "url": "https://games.otshih.com/wedding/", "img": "https://games.otshih.com/wedding/share.png", "cat": "投影互動教案", "aud": ["長輩團體", "失智／MCI"], "goal": ["懷舊", "語言溝通"], "status": "正式", "note": "", "repo": "ot-games", "updated": "2026-11-04", "created": "2026-11-04"}, {"id": "ot-games:wuwei-beta/index.html", "title": "五味人生（舊測試版）", "sub": "長輩五味辨識遊戲", "desc": "專為長輩設計的酸甜苦辣鹹五味辨識遊戲，大字體、大圖片、二選一。答錯不判錯，答完聊聊味道的回憶。教案設計：施昱廷 職能治療師。免費開放。", "url": "https://games.otshih.com/wuwei-beta/", "img": "https://games.otshih.com/wuwei-beta/img/lemon.jpg", "cat": "投影互動教案", "aud": ["長輩團體"], "goal": ["感官辨識"], "status": "舊版", "note": "正式版在 /wuwei/", "repo": "ot-games", "updated": "2026-08-18", "created": "2026-08-18"}, {"id": "ot-games:wuwei/index.html", "title": "五味人生", "sub": "長輩五味辨識遊戲", "desc": "專為長輩設計的酸甜苦辣鹹五味辨識遊戲，大字體、大圖片、二選一。答錯不判錯，答完聊聊味道的回憶。教案設計：施昱廷 職能治療師。免費開放。", "url": "https://games.otshih.com/wuwei/", "img": "https://games.otshih.com/wuwei/share.png", "cat": "投影互動教案", "aud": ["長輩團體", "失智／MCI"], "goal": ["感官辨識", "記憶"], "status": "正式", "note": "", "repo": "ot-games", "updated": "2026-08-20", "created": "2026-08-20"}, {"id": "ot-handbooks:ai-weekly-guide/index.html", "title": "AI 應用週報 DIY 指南", "sub": "", "desc": "教你用 AI 自動整理每週應用案例、寄到自己信箱。", "url": "https://tim-healjoy.github.io/ot-handbooks/ai-weekly-guide/", "img": "", "cat": "工具／自學課", "aud": ["治療師／專業"], "goal": ["專業進修"], "status": "正式", "note": "", "repo": "ot-handbooks", "updated": "2026-07-18", "created": "2026-07-18"}, {"id": "ot-handbooks:index.html", "title": "施昱廷 職能治療師", "sub": "衛教手冊", "desc": "施昱廷職能治療師的實證衛教手冊系列——如廁訓練、睡眠照顧，白話好懂、免費閱讀。", "url": "https://tim-healjoy.github.io/ot-handbooks/", "img": "", "cat": "衛教手冊", "aud": ["家屬／照顧者"], "goal": ["照顧知識"], "status": "入口頁", "note": "", "repo": "ot-handbooks", "updated": "2026-07-18", "created": "2026-07-18"}, {"id": "ot-handbooks:sleep-guide/index.html", "title": "長者睡眠照顧手冊", "sub": "", "desc": "長者睡眠照顧的實證指南——用最白話的方式，講體溫、光照、泡腳與 9 大助眠法。近十年研究背書，家屬、照服員、專業人員都看得懂、用得上。施昱廷職能治療師整理。", "url": "https://tim-healjoy.github.io/ot-handbooks/sleep-guide/", "img": "", "cat": "衛教手冊", "aud": ["家屬／照顧者"], "goal": ["照顧知識"], "status": "正式", "note": "", "repo": "ot-handbooks", "updated": "2026-07-18", "created": "2026-07-18"}, {"id": "ot-handbooks:toilet-guide/index.html", "title": "如廁訓練大寶典", "sub": "", "desc": "失智、衰弱、失禁長輩的如廁照顧指南——9 大情境 QA，家屬與照服員都能一目了然。施昱廷職能治療師整理。", "url": "https://tim-healjoy.github.io/ot-handbooks/toilet-guide/", "img": "", "cat": "衛教手冊", "aud": ["家屬／照顧者"], "goal": ["照顧知識", "生活應用"], "status": "正式", "note": "", "repo": "ot-handbooks", "updated": "2026-07-06", "created": "2026-07-06"}, {"id": "healjoy-tools:housing/index.html", "title": "熟齡好宅比一比", "sub": "找到適合自己的熟齡好家", "desc": "熟齡好宅比一比：彙整台灣 21 家養生村與銀髮住宅，依預算、押金、地區、醫療與生活偏好即時篩選比較，每筆資料標註年份與來源。", "url": "https://tim-healjoy.github.io/healjoy-tools/housing/", "img": "https://tim-healjoy.github.io/healjoy-tools/housing/images/hero_s3_line.jpg", "cat": "工具／自學課", "aud": ["家屬／照顧者"], "goal": ["生活應用"], "status": "正式", "note": "", "repo": "healjoy-tools", "updated": "2026-08-02", "created": "2026-08-02"}, {"id": "healjoy-tools:index.html", "title": "健悅小工具", "sub": "", "desc": "健悅管理顧問給民眾的免費互動小工具入口。", "url": "https://tim-healjoy.github.io/healjoy-tools/", "img": "", "cat": "工具／自學課", "aud": ["家屬／照顧者"], "goal": [], "status": "入口頁", "note": "", "repo": "healjoy-tools", "updated": "2026-07-31", "created": "2026-07-31"}, {"id": "rehab-exercise-tracker:index.html", "title": "復能居家作業追蹤單", "sub": "", "desc": "幫復能個案產生居家運動作業追蹤單，可列印給家屬勾選。", "url": "https://tim-healjoy.github.io/rehab-exercise-tracker/", "img": "", "cat": "工具／自學課", "aud": ["治療師／專業", "家屬／照顧者"], "goal": ["生活應用"], "status": "正式", "note": "", "repo": "rehab-exercise-tracker", "updated": "2026-05-13", "created": "2026-05-13"}, {"id": "young-onset-dementia-guide:index.html", "title": "年輕型失智症 照顧者居家照顧指南", "sub": "", "desc": "年輕型失智症照顧者居家照顧指南（網頁簡報）。", "url": "https://tim-healjoy.github.io/young-onset-dementia-guide/", "img": "", "cat": "衛教手冊", "aud": ["家屬／照顧者"], "goal": ["照顧知識"], "status": "正式", "note": "", "repo": "young-onset-dementia-guide", "updated": "2026-06-02", "created": "2026-06-02"}]};
+const CATS = ["鏡頭體感遊戲","手機體感／AR 遊戲","投影互動教案","紙本／簡報下載","衛教手冊","工具／自學課","待整理"];
+const CAT_COLOR = {"鏡頭體感遊戲":"var(--c1)","手機體感／AR 遊戲":"var(--c2)","投影互動教案":"var(--c3)","紙本／簡報下載":"var(--c4)","衛教手冊":"var(--c5)","工具／自學課":"var(--c6)","待整理":"var(--c7)"};
+const STATUS = ["正式","測試版","舊版","已搬家","入口頁","待整理"];
+const DEFAULT_STATUS = ["正式","待整理"];
+const QUICK = [["鏡頭遊戲",{cat:"鏡頭體感遊戲"}],["懷舊",{goal:"懷舊"}],["失智",{aud:"失智／MCI"}],["紙本",{cat:"紙本／簡報下載"}],["上肢",{goal:"上肢動作"}],["平衡",{goal:"軀幹／平衡"}],["衛教",{cat:"衛教手冊"}],["待整理",{status:"待整理"}]];
+
+const LS = "otkb:v1";
+const store = Object.assign({fav:[],notes:{}}, JSON.parse(localStorage.getItem(LS)||"{}"));
+const save = () => localStorage.setItem(LS, JSON.stringify(store));
+const state = {q:"", fav:false, status:new Set(DEFAULT_STATUS), cat:new Set(), aud:new Set(), goal:new Set(), sort:"updated", view:"grid"};
+const items = KB.items;
+const $ = s => document.querySelector(s);
+const esc = s => String(s??"").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function uniq(field){ const s=new Set(); items.forEach(i=>[].concat(i[field]).forEach(v=>v&&s.add(v))); return [...s]; }
+const AUDS = ["長輩團體","長輩個別","失智／MCI","治療師／專業","家屬／照顧者","自己用"].filter(a=>uniq("aud").includes(a));
+const GOALS = ["上肢動作","軀幹／平衡","注意力","記憶","執行功能","數字計算","懷舊","語言溝通","感官辨識","生活應用","照顧知識","專業進修"].filter(g=>uniq("goal").includes(g));
+
+function matches(i, skip){
+  if(state.fav && !store.fav.includes(i.id)) return false;
+  if(skip!=="status" && state.status.size && !state.status.has(i.status)) return false;
+  if(skip!=="cat" && state.cat.size && !state.cat.has(i.cat)) return false;
+  if(skip!=="aud" && state.aud.size && !i.aud.some(a=>state.aud.has(a))) return false;
+  if(skip!=="goal" && state.goal.size && !i.goal.some(g=>state.goal.has(g))) return false;
+  if(state.q){
+    const hay = [i.title,i.sub,i.desc,i.cat,i.status,i.note,store.notes[i.id]||"",...i.aud,...i.goal,i.url].join(" ").toLowerCase();
+    if(!state.q.toLowerCase().split(/\s+/).every(w=>hay.includes(w))) return false;
+  }
+  return true;
+}
+
+function group(title, key, values, colorOf){
+  const pool = items.filter(i=>matches(i,key));
+  const n = v => pool.filter(i=> key==="aud"||key==="goal" ? i[key].includes(v) : i[key]===v).length;
+  return `<h3>${title}</h3>` + values.map(v=>`<label class="opt"><input type="checkbox" data-k="${key}" value="${esc(v)}" ${state[key].has(v)?"checked":""}>${colorOf?`<span class="dot" style="background:${colorOf(v)}"></span>`:""}${esc(v)}<span class="n">${n(v)}</span></label>`).join("");
+}
+
+function renderSide(){
+  $("#side").innerHTML =
+    `<h3>我的</h3><label class="opt"><input type="checkbox" id="favOnly" ${state.fav?"checked":""}>⭐ 只看收藏<span class="n">${store.fav.length}</span></label>` +
+    group("狀態","status",STATUS.filter(s=>items.some(i=>i.status===s))) +
+    group("類別","cat",CATS.filter(c=>items.some(i=>i.cat===c)), c=>CAT_COLOR[c]) +
+    group("對象","aud",AUDS) +
+    group("訓練目標","goal",GOALS) +
+    `<button class="clear" id="clear">清除篩選（回到只看正式版）</button>`;
+}
+
+function card(i){
+  const isFav = store.fav.includes(i.id);
+  const my = store.notes[i.id];
+  const thumb = i.img ? `style="background-image:url('${esc(i.img)}')"` : `style="background:${CAT_COLOR[i.cat]||"#999"}"`;
+  return `<article class="card">
+    <div class="thumb" ${thumb}>${i.img?"":esc(i.title.slice(0,2))}
+      <span class="st s-${esc(i.status)}">${esc(i.status)}</span>
+      <button class="fav" data-fav="${esc(i.id)}" title="收藏">${isFav?"⭐":"☆"}</button>
+    </div>
+    <div class="body">
+      <div class="title">${esc(i.title)}</div>
+      ${i.sub?`<div class="subt">${esc(i.sub)}</div>`:""}
+      ${i.desc?`<div class="desc">${esc(i.desc)}</div>`:""}
+      <div class="tags"><span class="tag cat" style="background:${CAT_COLOR[i.cat]}">${esc(i.cat)}</span>${i.aud.map(a=>`<span class="tag">${esc(a)}</span>`).join("")}${i.goal.map(g=>`<span class="tag">#${esc(g)}</span>`).join("")}</div>
+      ${i.note?`<div class="note">📌 ${esc(i.note)}</div>`:""}
+      ${my?`<div class="mynote">✏️ ${esc(my)}</div>`:""}
+      <div class="foot">
+        <span title="最後更新">${esc(i.updated||"")}</span><span class="sp"></span>
+        <button class="act" data-note="${esc(i.id)}">備註</button>
+        <button class="act" data-copy="${esc(i.url)}">複製連結</button>
+        <a class="act primary" href="${esc(i.url)}" target="_blank" rel="noopener">開啟 ↗</a>
+      </div>
+    </div>
+  </article>`;
+}
+
+function filtered(){
+  const list = items.filter(i=>matches(i));
+  const by = state.sort;
+  list.sort((a,b)=> by==="title" ? a.title.localeCompare(b.title,"zh-Hant") : (b[by]||"").localeCompare(a[by]||""));
+  return list;
+}
+
+function render(){
+  const list = filtered();
+  $("#count").textContent = list.length;
+  const g = $("#grid");
+  g.className = state.view==="list" ? "grid list" : "grid";
+  g.innerHTML = list.length ? list.map(card).join("") : `<div class="empty">沒有符合的項目。試試清除篩選，或在左邊多勾「測試版」。</div>`;
+  renderSide();
+  document.querySelectorAll("#chips .chip").forEach(c=>{
+    const [k,v] = Object.entries(QUICK[c.dataset.i][1])[0];
+    c.classList.toggle("on", state[k].has(v) && state[k].size===(k==="status"?1:1));
+  });
+}
+
+function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.add("show"); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove("show"),1600); }
+
+// 初始化
+const cnt = s => items.filter(i=>i.status===s).length;
+$("#sub").textContent = `只給自己看・GitHub 上 ${items.length} 個網頁（正式 ${cnt("正式")}／測試 ${cnt("測試版")}／舊版 ${cnt("舊版")+cnt("已搬家")}）・${KB.built} 盤點` + (cnt("待整理")?`・🆕 ${cnt("待整理")} 個待整理`:"");
+$("#chips").insertAdjacentHTML("beforeend", QUICK.map(([t],idx)=>`<button class="chip" data-i="${idx}">${t}</button>`).join(""));
+
+$("#chips").addEventListener("click", e=>{
+  const c = e.target.closest(".chip"); if(!c) return;
+  const [k,v] = Object.entries(QUICK[c.dataset.i][1])[0];
+  const on = c.classList.contains("on");
+  ["cat","aud","goal"].forEach(x=>state[x].clear());
+  state.status = new Set(k==="status" ? (on?DEFAULT_STATUS:[v]) : DEFAULT_STATUS);
+  if(!on && k!=="status") state[k].add(v);
+  render();
+});
+$("#side").addEventListener("change", e=>{
+  const t = e.target;
+  if(t.id==="favOnly"){ state.fav = t.checked; }
+  else if(t.dataset.k){ t.checked ? state[t.dataset.k].add(t.value) : state[t.dataset.k].delete(t.value); }
+  render();
+});
+$("#side").addEventListener("click", e=>{
+  if(e.target.id!=="clear") return;
+  state.fav=false; state.status=new Set(DEFAULT_STATUS); ["cat","aud","goal"].forEach(x=>state[x].clear());
+  state.q=""; $("#q").value=""; render();
+});
+$("#q").addEventListener("input", e=>{ state.q=e.target.value.trim(); render(); });
+$("#sort").addEventListener("change", e=>{ state.sort=e.target.value; render(); });
+document.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>{
+  state.view=b.dataset.view; document.querySelectorAll(".seg button").forEach(x=>x.classList.toggle("on",x===b)); render();
+}));
+$("#toggleSide").addEventListener("click",()=>$("#side").classList.toggle("open"));
+document.addEventListener("keydown", e=>{ if(e.key==="/" && document.activeElement.tagName!=="INPUT" && document.activeElement.tagName!=="TEXTAREA"){ e.preventDefault(); $("#q").focus(); }});
+
+let noteId=null;
+$("#grid").addEventListener("click", async e=>{
+  const f=e.target.closest("[data-fav]"), cp=e.target.closest("[data-copy]"), nt=e.target.closest("[data-note]");
+  if(f){ const id=f.dataset.fav; const k=store.fav.indexOf(id); k<0?store.fav.push(id):store.fav.splice(k,1); save(); render(); }
+  if(cp){ try{ await navigator.clipboard.writeText(cp.dataset.copy); toast("已複製連結"); }catch{ prompt("複製這個連結：", cp.dataset.copy); } }
+  if(nt){ noteId=nt.dataset.note; const it=items.find(i=>i.id===noteId); $("#dlgTitle").textContent=it.title; $("#dlgText").value=store.notes[noteId]||""; $("#dlg").showModal(); $("#dlgText").focus(); }
+});
+$("#dlgCancel").addEventListener("click",()=>$("#dlg").close());
+$("#dlgSave").addEventListener("click",()=>{
+  const v=$("#dlgText").value.trim(); v?store.notes[noteId]=v:delete store.notes[noteId]; save(); $("#dlg").close(); render(); toast("備註已儲存");
+});
+
+$("#csv").addEventListener("click",()=>{
+  const rows=[["名稱","副標","狀態","類別","對象","訓練目標","網址","最後更新","上架日","備註","我的備註"]]
+    .concat(filtered().map(i=>[i.title,i.sub,i.status,i.cat,i.aud.join("、"),i.goal.join("、"),i.url,i.updated,i.created,i.note,store.notes[i.id]||""]));
+  const csv="﻿"+rows.map(r=>r.map(c=>`"${String(c??"").replace(/"/g,'""')}"`).join(",")).join("\n");
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"})); a.download=`教案總管_${KB.built}.csv`; a.click();
+});
+
+render();
+</script>
+</body>
+</html>
